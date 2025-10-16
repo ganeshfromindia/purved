@@ -1,0 +1,60 @@
+<div class="registration-card">
+  <h2>User Registration</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row">
+      <label for="title">Title</label>
+      <select id="title" formControlName="title">
+        <option value="" disabled>Select</option>
+        <option value="Mr">Mr.</option>
+        <option value="Miss">Miss</option>
+      </select>
+      <small class="error" *ngIf="form.controls.title.touched && form.controls.title.invalid">Required</small>
+    </div>
+
+    <div class="row">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" formControlName="name" placeholder="John Doe" />
+      <small class="error" *ngIf="form.controls.name.touched && form.controls.name.invalid">Name must be at least 2 characters</small>
+    </div>
+
+    <div class="row">
+      <label for="address">Address</label>
+      <input id="address" type="text" formControlName="address" placeholder="123 Main St" />
+      <small class="error" *ngIf="form.controls.address.touched && form.controls.address.invalid">Address must be at least 5 characters</small>
+    </div>
+
+    <div class="row two-col">
+      <div>
+        <label for="city">City</label>
+        <input id="city" type="text" formControlName="city" placeholder="City" />
+        <small class="error" *ngIf="form.controls.city.touched && form.controls.city.invalid">Required</small>
+      </div>
+      <div>
+        <label for="country">Country</label>
+        <input id="country" type="text" formControlName="country" placeholder="Country" />
+        <small class="error" *ngIf="form.controls.country.touched && form.controls.country.invalid">Required</small>
+      </div>
+    </div>
+
+    <div class="row two-col">
+      <div>
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="john@example.com" />
+        <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Enter a valid email</small>
+      </div>
+      <div>
+        <label for="phoneNumber">Phone Number</label>
+        <input id="phoneNumber" type="tel" formControlName="phoneNumber" placeholder="+1 555 123 4567" />
+        <small class="error" *ngIf="form.controls.phoneNumber.touched && form.controls.phoneNumber.invalid">Enter a valid phone number</small>
+      </div>
+    </div>
+
+    <div class="row actions">
+      <button type="submit" [disabled]="!canSubmit()">Register</button>
+    </div>
+
+    <p class="success" *ngIf="submitSuccess()">{{ submitSuccess() }}</p>
+    <p class="error" *ngIf="submitError()">{{ submitError() }}</p>
+  </form>
+</div>
