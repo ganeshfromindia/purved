@@ -1,0 +1,10 @@
+.registration-card{max-width:720px;margin:2rem auto;padding:1.5rem;border:1px solid #e5e7eb;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.registration-card h2{margin:0 0 1rem;font-size:1.5rem}
+.row{display:flex;flex-direction:column;margin:.75rem 0}
+.row.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{font-weight:600;margin-bottom:.25rem}
+input,select{padding:.5rem .75rem;border:1px solid #e5e7eb;border-radius:8px;font:inherit}
+button{padding:.6rem 1rem;border-radius:8px;border:0;background:#4338ca;color:#fff;cursor:pointer}
+button[disabled]{opacity:.6;cursor:not-allowed}
+.error{color:#dc2626;font-size:.8rem;margin-top:.25rem}
+.success{color:#16a34a;margin-top:.75rem}
