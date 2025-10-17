@@ -1,7 +1,8 @@
-<div class="registration-card">
-  <h2>User Registration</h2>
+<div class="registration-container">
+  <div class="registration-card">
+    <h2>User Registration</h2>
 
-  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="row">
       <label for="title">Title</label>
       <select id="title" formControlName="title">
@@ -54,7 +55,80 @@
       <button type="submit" [disabled]="!canSubmit()">Register</button>
     </div>
 
-    <p class="success" *ngIf="submitSuccess()">{{ submitSuccess() }}</p>
-    <p class="error" *ngIf="submitError()">{{ submitError() }}</p>
-  </form>
+      <p class="success" *ngIf="submitSuccess()">{{ submitSuccess() }}</p>
+      <p class="error" *ngIf="submitError()">{{ submitError() }}</p>
+    </form>
+  </div>
+
+  <div class="excel-import-card">
+    <h2>Excel Import</h2>
+    
+    <div class="import-section">
+      <div class="file-input-section">
+        <label for="excelFile">Select Excel File</label>
+        <input 
+          id="excelFile" 
+          type="file" 
+          accept=".xlsx,.xls,.csv"
+          (change)="onFileSelected($event)"
+        />
+        <small>Supported formats: .xlsx, .xls, .csv (Max 5MB)</small>
+      </div>
+
+      <div class="template-section">
+        <button type="button" (click)="downloadTemplate()" class="template-btn">
+          Download Template
+        </button>
+        <small>Download the Excel template to see the required format</small>
+      </div>
+
+      <div class="import-actions">
+        <button 
+          type="button" 
+          (click)="importExcel()" 
+          [disabled]="!selectedFile() || importing()"
+          class="import-btn"
+        >
+          {{ importing() ? 'Importing...' : 'Import Excel' }}
+        </button>
+      </div>
+
+      <div class="import-results" *ngIf="importResult()">
+        <h3>Import Results</h3>
+        <div class="result-stats">
+          <div class="stat-item">
+            <span class="stat-label">Total Rows:</span>
+            <span class="stat-value">{{ importResult()?.totalRows }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Valid Rows:</span>
+            <span class="stat-value success">{{ importResult()?.validRows }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Invalid Rows:</span>
+            <span class="stat-value error">{{ importResult()?.invalidRows }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Saved:</span>
+            <span class="stat-value success">{{ importResult()?.savedRegistrations }}</span>
+          </div>
+        </div>
+
+        <div class="errors-section" *ngIf="importResult()?.parseErrors?.length || importResult()?.saveErrors?.length">
+          <h4>Errors:</h4>
+          <div class="error-list">
+            <div *ngFor="let error of importResult()?.parseErrors" class="error-item">
+              {{ error }}
+            </div>
+            <div *ngFor="let error of importResult()?.saveErrors" class="error-item">
+              {{ error }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="success" *ngIf="importSuccess()">{{ importSuccess() }}</p>
+      <p class="error" *ngIf="importError()">{{ importError() }}</p>
+    </div>
+  </div>
 </div>
