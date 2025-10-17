@@ -1,10 +1,182 @@
-.registration-card{max-width:720px;margin:2rem auto;padding:1.5rem;border:1px solid #e5e7eb;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.05)}
-.registration-card h2{margin:0 0 1rem;font-size:1.5rem}
-.row{display:flex;flex-direction:column;margin:.75rem 0}
-.row.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-label{font-weight:600;margin-bottom:.25rem}
-input,select{padding:.5rem .75rem;border:1px solid #e5e7eb;border-radius:8px;font:inherit}
-button{padding:.6rem 1rem;border-radius:8px;border:0;background:#4338ca;color:#fff;cursor:pointer}
-button[disabled]{opacity:.6;cursor:not-allowed}
-.error{color:#dc2626;font-size:.8rem;margin-top:.25rem}
-.success{color:#16a34a;margin-top:.75rem}
+.registration-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 0 1rem;
+}
+
+.registration-card, .excel-import-card {
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+
+.registration-card h2, .excel-import-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  margin: .75rem 0;
+}
+
+.row.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+input, select {
+  padding: .5rem .75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  border: 0;
+  background: #4338ca;
+  color: #fff;
+  cursor: pointer;
+}
+
+button[disabled] {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #dc2626;
+  font-size: .8rem;
+  margin-top: .25rem;
+}
+
+.success {
+  color: #16a34a;
+  margin-top: .75rem;
+}
+
+/* Excel Import Styles */
+.import-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.file-input-section, .template-section {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.template-btn {
+  background: #059669;
+  align-self: flex-start;
+}
+
+.import-btn {
+  background: #dc2626;
+  align-self: flex-start;
+}
+
+.import-results {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.import-results h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .5rem;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.stat-label {
+  font-size: .8rem;
+  color: #6b7280;
+  margin-bottom: .25rem;
+}
+
+.stat-value {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.stat-value.success {
+  color: #16a34a;
+}
+
+.stat-value.error {
+  color: #dc2626;
+}
+
+.errors-section {
+  margin-top: 1rem;
+}
+
+.errors-section h4 {
+  margin: 0 0 .5rem;
+  font-size: 1rem;
+  color: #dc2626;
+}
+
+.error-list {
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: .5rem;
+}
+
+.error-item {
+  padding: .25rem .5rem;
+  margin-bottom: .25rem;
+  background: #fef2f2;
+  border-radius: 4px;
+  font-size: .8rem;
+  color: #dc2626;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .registration-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .result-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
